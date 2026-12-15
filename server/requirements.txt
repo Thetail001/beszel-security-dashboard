@@ -1,0 +1,7 @@
+# Python 3.11+; in a dedicated venv: pip install -r server/requirements.txt
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+httpx>=0.27,<1
+mcp>=2.3,<3
+# GeoIP lookups and validation of downloaded City/ASN databases
+maxminddb>=2.6,<4

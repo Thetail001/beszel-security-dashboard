@@ -1,0 +1,31 @@
+[Unit]
+Description=Beszel Security standalone API
+After=network.target beszel-hub.service
+
+[Service]
+Type=simple
+User=beszel-security
+Group=beszel-security
+WorkingDirectory=/opt/beszel-security
+Environment=BESZEL_HUB_URL=http://127.0.0.1:8090
+Environment=BESZEL_PORT=9101
+Environment=BESZEL_PLUGIN_DATA_DIR=/opt/beszel/security_data
+Environment=BESZEL_CRED_FILE=/opt/beszel/security_data/dashboard-credentials.txt
+# Replace with the Hub superuser identity. Never put its password in the unit.
+Environment=BESZEL_SUPERUSER_EMAIL=admin@example.com
+# Optional hard veto. Otherwise MCP is off until enabled by a panel admin.
+# Environment=BESZEL_MCP_ENABLED=0
+EnvironmentFile=-/etc/beszel-security.env
+# One worker owns rotation, GeoIP updates and the in-memory MCP rate limiter.
+ExecStart=/opt/beszel-security/.venv/bin/uvicorn server.app:app --host 127.0.0.1 --port ${BESZEL_PORT} --workers 1
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/beszel/security_data
+
+[Install]
+WantedBy=multi-user.target

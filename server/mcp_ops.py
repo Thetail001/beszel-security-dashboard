@@ -1,0 +1,13 @@
+"""Reserved ops contracts only. Do not register these as callable tools."""
+from typing import Protocol
+
+
+class FutureOperations(Protocol):
+    def ban_ip(self, *, ip: str, machine: str, reason: str, jail: str | None = None,
+               duration_s: int | None = None) -> dict: ...
+
+    def unban_ip(self, *, ip: str, machine: str, jail: str | None = None) -> dict: ...
+
+    def blacklist_add(self, *, ip_or_cidr: str, machine: str, reason: str) -> dict: ...
+
+    def rotate_events(self, *, keep_days: int = 90) -> dict: ...

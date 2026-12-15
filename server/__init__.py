@@ -1,0 +1,1 @@
+"""Standalone Beszel security service."""

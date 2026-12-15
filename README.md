@@ -8,6 +8,8 @@
 
 - **系统监控** —— Beszel 原有的多机指标：CPU、内存、磁盘、网络、温度，实时推送。
 - **安全监控** —— 把多台机器的 sshd、fail2ban、nginx 日志里的攻击和封禁事件放在一起看：攻击来源地图、IP 时间线、封禁记录、筛选和导出。
+- <img width="1235" height="980" alt="image" src="https://github.com/user-attachments/assets/d1d6419c-9b05-4353-a22a-cda79c532ae1" />
+
 
 ## 组成
 

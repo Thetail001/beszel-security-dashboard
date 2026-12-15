@@ -8,6 +8,8 @@ Two things in one site:
 
 - **System monitoring** — the usual multi-host Beszel metrics: CPU, memory, disk, network, temperature, live.
 - **Security monitoring** — sshd, fail2ban and nginx events from several hosts in one place: attack source map, IP timeline, ban records, filters and export.
+- <img width="1235" height="980" alt="image" src="https://github.com/user-attachments/assets/7662a80c-1499-46b7-9e27-5fc829c6bdc3" />
+
 
 ## Layout
 
